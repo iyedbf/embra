@@ -1,39 +1,32 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
+import Line from './Line'
 import Reveal from './Reveal'
 import Wordmark from './Wordmark'
 
 export default function FinalCTA({ onNavigate }) {
-  const ref = useRef(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], ['-15%', '15%'])
-
   return (
-    <section ref={ref} className="grain relative overflow-clip px-5 py-32 text-center sm:px-8 sm:py-44">
-      <motion.img style={{ y, scale: 1.3 }} src="/images/hero-bg.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
-      <div className="absolute inset-0 bg-forest-950/75" />
-      <div className="absolute inset-0 bg-gradient-to-b from-forest-950 via-transparent to-forest-950" />
-
-      <div className="relative mx-auto flex max-w-2xl flex-col items-center">
+    <section className="relative px-5 pb-28 text-center sm:px-8 sm:pb-36">
+      <div className="mx-auto flex max-w-2xl flex-col items-center">
+        <Line className="h-20 sm:h-28" />
         <Reveal>
-          <span className="eyebrow text-sage-light">Begin Your Botanical Ritual</span>
+          <p className="mt-8 text-[9.5px] uppercase tracking-[0.42em] text-cream-200 sm:text-[10.5px]">Begin Your Botanical Ritual</p>
         </Reveal>
         <Reveal delay={0.1}>
-          <h2 className="mt-6 inline-flex flex-wrap items-baseline justify-center gap-4 font-serif text-5xl font-light text-cream-50 sm:text-7xl">
-            <span className="italic">Experience</span>
+          <h2 className="mt-6 flex flex-col items-center gap-3 font-serif text-[2.6rem] font-light leading-none text-cream-50 sm:text-7xl">
+            Experience
             <Wordmark gradient className="text-4xl sm:text-6xl" />
           </h2>
         </Reveal>
         <Reveal delay={0.2}>
-          <p className="mt-6 max-w-md text-[15px] font-light leading-relaxed text-cream-300">
+          <p className="mt-7 max-w-md text-[15px] font-light leading-[1.9] text-cream-200/90">
             Available in single packs of 10 botanical cigarettes or curated multi-pack bundles with flat-rate delivery across Tunisia.
           </p>
         </Reveal>
         <Reveal delay={0.3}>
-          <button onClick={() => onNavigate('shop')} className="btn-primary group mt-10 px-10 py-4">
+          <button
+            onClick={() => onNavigate('shop')}
+            className="mt-10 rounded-full bg-ember/90 px-9 py-3.5 text-[10.5px] font-medium uppercase tracking-[0.3em] text-cream-50 shadow-[0_14px_40px_-14px_rgba(217,107,56,0.8)] transition-all duration-500 hover:bg-ember hover:tracking-[0.36em]"
+          >
             Shop Herbal Packs
-            <ArrowRight size={15} className="transition-transform duration-500 group-hover:translate-x-1" />
           </button>
         </Reveal>
       </div>

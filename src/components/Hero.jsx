@@ -1,182 +1,121 @@
-import { useMemo, useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight, Leaf } from 'lucide-react'
-import PackStage from './PackStage'
+import { motion } from 'framer-motion'
+import Line from './Line'
 import { EASE } from './Reveal'
-import useMediaQuery from '../useMediaQuery'
+import { DELIVERY_FEE } from '../data'
 
-const HEADLINE = ['The', 'Conscious', 'Ritual']
-const CLAIMS = ['Tobacco free', 'Nicotine free', 'Additive free']
-const STATS = [
-  { value: '0%', label: 'Nicotine' },
-  { value: '10', label: 'Cigarettes / pack' },
-  { value: '7 TND', label: 'Delivery · Tunisia' },
+const LINKS = [
+  { label: 'Shop Herbal Packs', view: 'shop', primary: true },
+  { label: 'Our Mission', view: 'home', section: 'mission' },
+  { label: 'The Botanicals', view: 'home', section: 'botanicals' },
+  { label: 'The Collection', view: 'home', section: 'collection' },
+  { label: 'Questions', view: 'home', section: 'faq' },
 ]
 
-function Pollen() {
-  const specks = useMemo(
-    () =>
-      Array.from({ length: 22 }, (_, i) => ({
-        left: `${(i * 37) % 100}%`,
-        size: 2 + ((i * 7) % 4),
-        delay: `${(i * 1.3) % 14}s`,
-        duration: `${12 + ((i * 5) % 10)}s`,
-      })),
-    [],
-  )
-  return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden">
-      {specks.map((s, i) => (
-        <span
-          key={i}
-          className="absolute bottom-[-10px] animate-float-up rounded-full bg-kraft/70 blur-[1px]"
-          style={{ left: s.left, width: s.size, height: s.size, animationDelay: s.delay, animationDuration: s.duration }}
-        />
-      ))}
-    </div>
-  )
-}
-
 export default function Hero({ onNavigate }) {
-  const ref = useRef(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '22%'])
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, 140])
-  const packY = useTransform(scrollYProgress, [0, 1], [0, -80])
-  const fade = useTransform(scrollYProgress, [0, 0.75], [1, 0])
-  const isDesktop = useMediaQuery('(min-width: 1024px)')
-
   return (
-    <section id="top" ref={ref} className="grain relative flex min-h-[100svh] items-center overflow-clip">
-      <motion.div style={{ y: bgY }} className="absolute inset-0">
-        <motion.img
-          src="/images/hero-bg.jpg"
-          alt=""
-          initial={{ scale: 1.15 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 2.4, ease: EASE }}
-          className="h-full w-full object-cover object-left"
-        />
-      </motion.div>
-      <div className="absolute inset-0 bg-gradient-to-r from-forest-950/40 via-forest-950/45 to-forest-950/85" />
-      <div className="absolute inset-0 bg-gradient-to-b from-forest-950/70 via-transparent to-forest-950" />
-      <Pollen />
+    <section
+      id="top"
+      className="relative overflow-clip text-center text-cream-50 [text-shadow:0_2px_24px_rgba(5,8,5,0.55)]"
+    >
+      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-3xl flex-col items-center px-6 pt-32 sm:pt-40">
+        <Line className="h-[8vh] sm:h-[10vh]" delay={0.6} />
 
-      <motion.div
-        style={isDesktop ? { opacity: fade } : undefined}
-        className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-4 px-5 pb-16 pt-28 sm:px-8 lg:grid-cols-2 lg:gap-6 lg:pb-20 lg:pt-32"
-      >
-        <motion.div
-          style={isDesktop ? { y: packY } : undefined}
-          className="relative order-2 mx-auto aspect-square w-full max-w-[340px] lg:order-1 lg:aspect-[4/5] lg:max-w-[480px]"
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.9, ease: EASE }}
+          className="mt-6 text-[9.5px] uppercase tracking-[0.42em] text-cream-200 sm:text-[10.5px]"
         >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.4, delay: 0.6, ease: EASE }}
-            className="absolute inset-[12%] rounded-full bg-ember/25 blur-[90px]"
-          />
-          <motion.div
-            initial={{ opacity: 0, y: 60, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 1.6, delay: 0.5, ease: EASE }}
-            className="h-full w-full"
-          >
-            <PackStage />
-          </motion.div>
-        </motion.div>
+          Pure Botanical Herbal Cigarettes
+        </motion.p>
 
-        <motion.div style={isDesktop ? { y: contentY } : undefined} className="order-1 text-center lg:order-2 lg:text-left">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.4, ease: EASE }}
-            className="eyebrow mb-6 inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-cream-100/15 bg-forest-950/40 px-3.5 py-2 !text-[9px] !tracking-[0.2em] text-sage-light backdrop-blur-md sm:mb-7 sm:gap-2.5 sm:px-4 sm:!text-[10.5px] sm:!tracking-[0.32em]"
-          >
-            <Leaf size={13} strokeWidth={1.6} className="text-ember-light" />
-            Pure Botanical Herbal Cigarettes
-          </motion.div>
+        <h1 className="mt-6 font-serif leading-[0.92]">
+          <span className="block overflow-hidden pb-1">
+            <motion.span
+              initial={{ y: '105%' }}
+              animate={{ y: 0 }}
+              transition={{ duration: 1.3, delay: 1, ease: EASE }}
+              className="block text-[2.9rem] font-light tracking-[-0.01em] sm:text-7xl lg:text-[5.4rem]"
+            >
+              The Conscious
+            </motion.span>
+          </span>
+          <span className="block overflow-hidden pb-2">
+            <motion.span
+              initial={{ y: '105%' }}
+              animate={{ y: 0 }}
+              transition={{ duration: 1.3, delay: 1.15, ease: EASE }}
+              className="block text-[3.6rem] font-semibold tracking-[-0.015em] sm:text-[5.6rem] lg:text-[6.8rem]"
+            >
+              Ritual
+            </motion.span>
+          </span>
+        </h1>
 
-          <h1 className="font-serif text-[3.4rem] font-light leading-[0.95] text-cream-50 sm:text-7xl xl:text-[5.6rem]">
-            {HEADLINE.map((word, i) => (
-              <span key={word} className="mr-[0.22em] inline-block overflow-hidden pb-2 align-bottom">
-                <motion.span
-                  className={`inline-block ${word === 'Conscious' ? 'italic text-ember-light' : ''}`}
-                  initial={{ y: '110%' }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 1.1, delay: 0.55 + i * 0.12, ease: EASE }}
-                >
-                  {word}
-                </motion.span>
-              </span>
-            ))}
-          </h1>
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.2, delay: 1.6 }}
+          className="mt-5 whitespace-nowrap text-[8.5px] uppercase tracking-[0.16em] text-cream-200/90 sm:text-[10.5px] sm:tracking-[0.3em]"
+        >
+          Tobacco free <span className="mx-1.5 text-ember-light sm:mx-2">·</span> Nicotine free
+          <span className="mx-1.5 text-ember-light sm:mx-2">·</span> Additive free
+        </motion.p>
 
-          <motion.ul
-            initial="hidden"
-            animate="show"
-            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 1.05 } } }}
-            className="mt-7 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start"
-          >
-            {CLAIMS.map((claim) => (
-              <motion.li
-                key={claim}
-                variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { ease: EASE, duration: 0.7 } } }}
-                className="rounded-full border border-cream-100/15 bg-cream-100/5 px-4 py-1.5 text-[10.5px] uppercase tracking-[0.22em] text-cream-200 backdrop-blur-sm"
+        <motion.button
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 1.8, ease: EASE }}
+          onClick={() => onNavigate('shop')}
+          className="mt-9 rounded-full bg-ember/90 px-7 py-3 text-[10px] font-medium uppercase tracking-[0.3em] text-cream-50 shadow-[0_14px_40px_-14px_rgba(217,107,56,0.8)] backdrop-blur-sm transition-all duration-500 hover:bg-ember hover:tracking-[0.36em]"
+        >
+          Shop the Ritual
+        </motion.button>
+
+        <Line className="mt-8 min-h-[14vh] flex-1" delay={2} />
+      </div>
+
+      <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-6 pb-20 sm:pb-24">
+        <motion.p
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 1.2, ease: EASE }}
+          className="max-w-md py-8 text-[15px] font-light leading-[1.95] text-cream-100 sm:text-base"
+        >
+          EMBƎR is a herbal ritual born from the earth. Ten handcrafted cigarettes per pack, rolled from sun-dried organic
+          botanicals in natural-fibre paper — zero tobacco, zero nicotine, nothing added. Delivered anywhere in Tunisia for a
+          flat {DELIVERY_FEE} TND, paid at your door.
+        </motion.p>
+
+        <Line className="h-[12vh]" />
+
+        <motion.ul
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: '-60px' }}
+          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.09 } } }}
+          className="mt-8 w-full max-w-sm"
+        >
+          {LINKS.map((link) => (
+            <motion.li
+              key={link.label}
+              variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } } }}
+            >
+              <button
+                onClick={() => onNavigate(link.view, link.section)}
+                className={`group relative w-full py-4 text-[10px] uppercase tracking-[0.3em] text-cream-50 transition-colors duration-500 hover:text-ember-light sm:text-[10.5px] ${
+                  link.primary
+                    ? 'mb-2 rounded-full border border-cream-50/60 hover:border-ember-light'
+                    : 'border-b border-cream-50/25'
+                }`}
               >
-                {claim}
-              </motion.li>
-            ))}
-          </motion.ul>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 1.3, ease: EASE }}
-            className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start"
-          >
-            <button onClick={() => onNavigate('shop')} className="btn-primary group px-9 py-4">
-              Shop Herbal Packs
-              <ArrowRight size={15} className="transition-transform duration-500 group-hover:translate-x-1" />
-            </button>
-            <button onClick={() => onNavigate('home', 'mission')} className="btn-ghost px-9 py-4">
-              Our Mission
-            </button>
-          </motion.div>
-
-          <motion.dl
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.2, delay: 1.6 }}
-            className="mt-14 grid max-w-md grid-cols-3 divide-x divide-cream-100/10 border-t border-cream-100/10 pt-6 max-lg:mx-auto"
-          >
-            {STATS.map((s) => (
-              <div key={s.label} className="px-3 first:pl-0">
-                <dt className="font-serif text-3xl text-cream-50">{s.value}</dt>
-                <dd className="mt-1 text-[9.5px] uppercase tracking-[0.18em] text-cream-400">{s.label}</dd>
-              </div>
-            ))}
-          </motion.dl>
-        </motion.div>
-      </motion.div>
-
-      <motion.button
-        onClick={() => onNavigate('home', 'mission')}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2 }}
-        className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-3 text-[9.5px] uppercase tracking-[0.3em] text-cream-300 sm:flex"
-        aria-label="Scroll to mission"
-      >
-        Scroll
-        <span className="relative h-12 w-px overflow-hidden bg-cream-100/15">
-          <motion.span
-            className="absolute left-0 top-0 h-1/2 w-full bg-ember"
-            animate={{ y: ['-100%', '200%'] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-          />
-        </span>
-      </motion.button>
+                <span className="inline-block transition-[letter-spacing] duration-500 group-hover:tracking-[0.38em]">{link.label}</span>
+              </button>
+            </motion.li>
+          ))}
+        </motion.ul>
+      </div>
     </section>
   )
 }

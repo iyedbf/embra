@@ -32,7 +32,7 @@ export default function Cart({ cart, onUpdateQty, onSubmitOrder }) {
   }
 
   return (
-    <div className="rounded-[1.75rem] border border-cream-100/10 bg-forest-900/80 p-5 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:p-8">
+    <div className="rounded-[1.75rem] border border-cream-50/12 bg-forest-950/55 p-5 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:p-8">
       <div className="mb-6 flex items-center justify-between border-b border-cream-100/10 pb-5">
         <h2 className="font-serif text-3xl text-cream-50">Your Ritual Bag</h2>
         <span className="rounded-full border border-cream-100/15 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-cream-300">

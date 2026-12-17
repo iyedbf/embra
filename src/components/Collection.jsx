@@ -1,53 +1,44 @@
 import { motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
 import ProductCard from './ProductCard'
+import SectionIntro from './SectionIntro'
 import Reveal, { staggerChild, staggerParent } from './Reveal'
 import { DELIVERY_FEE, PRODUCTS } from '../data'
 
 export default function Collection({ onAdd, onNavigate }) {
   return (
-    <section id="collection" className="grain relative scroll-mt-20 overflow-clip bg-forest-900 px-5 py-28 sm:px-8 sm:py-36">
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-ember/10 blur-[140px]" />
-      <div className="relative mx-auto max-w-7xl">
-        <div className="mx-auto max-w-2xl text-center">
-          <Reveal>
-            <span className="eyebrow inline-flex items-center gap-3 text-sage-light">
-              <span className="h-px w-8 bg-ember" /> The Collection <span className="h-px w-8 bg-ember" />
-            </span>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <h2 className="mt-6 font-serif text-5xl font-light leading-[1.05] text-cream-50 sm:text-6xl">
-              Herbal Cigarette Packs <span className="italic text-ember-light">&amp;</span> Bundles
-            </h2>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <p className="mt-5 text-[15px] font-light leading-relaxed text-cream-300">
-              Each pack contains 10 hand-crafted, nicotine-free botanical cigarettes. Flat {DELIVERY_FEE} TND delivery fee anywhere in Tunisia.
-            </p>
-          </Reveal>
-        </div>
+    <section id="collection" className="relative scroll-mt-20 px-5 pb-24 sm:px-8 sm:pb-32">
+      <SectionIntro
+        eyebrow="The Collection"
+        title={
+          <>
+            Herbal Packs <span className="block font-semibold">&amp; Bundles</span>
+          </>
+        }
+        text={`Each pack contains 10 hand-crafted, nicotine-free botanical cigarettes. Flat ${DELIVERY_FEE} TND delivery fee anywhere in Tunisia.`}
+      />
 
-        <motion.div
-          variants={staggerParent}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: '-80px' }}
-          className="mt-16 grid gap-6 md:grid-cols-3"
+      <motion.div
+        variants={staggerParent}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, margin: '-80px' }}
+        className="mx-auto mt-16 grid max-w-7xl gap-5 md:grid-cols-3"
+      >
+        {PRODUCTS.map((product) => (
+          <motion.div key={product.id} variants={staggerChild} className="flex">
+            <ProductCard product={product} onAdd={onAdd} />
+          </motion.div>
+        ))}
+      </motion.div>
+
+      <Reveal delay={0.1} className="mx-auto mt-14 w-full max-w-sm">
+        <button
+          onClick={() => onNavigate('shop')}
+          className="group w-full rounded-full border border-cream-50/60 py-4 text-[10.5px] uppercase tracking-[0.3em] text-cream-50 transition-colors duration-500 hover:border-ember-light hover:text-ember-light"
         >
-          {PRODUCTS.map((product) => (
-            <motion.div key={product.id} variants={staggerChild} className="flex">
-              <ProductCard product={product} onAdd={onAdd} />
-            </motion.div>
-          ))}
-        </motion.div>
-
-        <Reveal delay={0.1} className="mt-14 flex justify-center">
-          <button onClick={() => onNavigate('shop')} className="btn-ghost group px-9 py-4">
-            Visit the Shop
-            <ArrowRight size={15} className="transition-transform duration-500 group-hover:translate-x-1" />
-          </button>
-        </Reveal>
-      </div>
+          <span className="inline-block transition-[letter-spacing] duration-500 group-hover:tracking-[0.38em]">Visit the Shop</span>
+        </button>
+      </Reveal>
     </section>
   )
 }

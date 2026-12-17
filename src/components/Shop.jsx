@@ -18,9 +18,7 @@ export default function Shop({ cart, onAdd, onUpdateQty, onSubmitOrder, onNaviga
   const total = subtotal + (count > 0 ? DELIVERY_FEE : 0)
 
   return (
-    <main className="grain relative min-h-screen overflow-clip bg-forest-950 px-5 pb-28 pt-28 sm:px-8 sm:pt-36">
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-[600px] w-[1000px] -translate-x-1/2 rounded-full bg-ember/10 blur-[150px]" />
-      <div className="pointer-events-none absolute bottom-0 left-0 h-[500px] w-[500px] rounded-full bg-sage/10 blur-[140px]" />
+    <main className="relative min-h-screen overflow-clip px-5 pb-28 pt-32 sm:px-8 sm:pt-44">
 
       <div className="relative mx-auto max-w-7xl">
         <motion.div
@@ -37,13 +35,13 @@ export default function Shop({ cart, onAdd, onUpdateQty, onSubmitOrder, onNaviga
             <ArrowLeft size={14} className="transition-transform duration-500 group-hover:-translate-x-1" />
             Back to Sanctuary
           </motion.button>
-          <motion.span variants={staggerChild} className="eyebrow inline-flex items-center gap-2 text-sage-light">
-            <Wordmark className="text-xs text-cream-200" /> Collection
+          <motion.span variants={staggerChild} className="inline-flex items-center gap-2 text-[9.5px] uppercase tracking-[0.42em] text-cream-200 sm:text-[10.5px]">
+            <Wordmark className="text-xs text-cream-100" /> Collection
           </motion.span>
-          <motion.h1 variants={staggerChild} className="mt-5 font-serif text-[2.6rem] font-light leading-[1.05] text-cream-50 sm:text-6xl">
-            Herbal Cigarette Packs <span className="italic text-ember-light">&amp;</span> Bundles
+          <motion.h1 variants={staggerChild} className="mt-5 font-serif text-[2.8rem] font-light leading-[1.02] text-cream-50 [text-shadow:0_2px_24px_rgba(5,8,5,0.55)] sm:text-7xl">
+            Herbal Packs <span className="block font-semibold">&amp; Bundles</span>
           </motion.h1>
-          <motion.p variants={staggerChild} className="mt-5 text-[15px] font-light text-cream-300">
+          <motion.p variants={staggerChild} className="mt-6 max-w-lg text-[15px] font-light leading-[1.9] text-cream-200/90">
             Each pack contains 10 hand-crafted, nicotine-free botanical cigarettes. Flat {DELIVERY_FEE} TND delivery fee anywhere in Tunisia.
           </motion.p>
         </motion.div>
@@ -55,7 +53,7 @@ export default function Shop({ cart, onAdd, onUpdateQty, onSubmitOrder, onNaviga
           className="mx-auto mt-12 grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-3"
         >
           {PERKS.map(({ icon: Icon, label, sub }) => (
-            <li key={label} className="flex items-center gap-3 rounded-2xl border border-cream-100/10 bg-forest-900/50 px-4 py-3.5">
+            <li key={label} className="flex items-center gap-3 rounded-2xl border border-cream-50/12 bg-forest-950/40 px-4 py-3.5 backdrop-blur-md">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ember/15 text-ember-light">
                 <Icon size={16} strokeWidth={1.5} />
               </span>

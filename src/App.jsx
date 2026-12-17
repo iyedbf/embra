@@ -4,7 +4,6 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import Marquee from './components/Marquee'
 import Mission from './components/Mission'
-import OriginParallax from './components/OriginParallax'
 import Botanicals from './components/Botanicals'
 import Collection from './components/Collection'
 import FAQ from './components/FAQ'
@@ -13,6 +12,8 @@ import Footer from './components/Footer'
 import Shop from './components/Shop'
 import OrderModal from './components/OrderModal'
 import Toast from './components/Toast'
+import AmbientPlayer from './components/AmbientPlayer'
+import Backdrop from './components/Backdrop'
 import { EASE } from './components/Reveal'
 import { PRODUCTS } from './data'
 
@@ -86,6 +87,7 @@ export default function App() {
 
   return (
     <>
+      <Backdrop />
       <Header view={view} cartCount={cartCount} onNavigate={navigate} />
 
       <AnimatePresence mode="wait" onExitComplete={handleExitComplete}>
@@ -101,7 +103,6 @@ export default function App() {
               <Hero onNavigate={navigate} />
               <Marquee />
               <Mission />
-              <OriginParallax onNavigate={navigate} />
               <Botanicals />
               <Collection onAdd={addToCart} onNavigate={navigate} />
               <FAQ />
@@ -114,9 +115,10 @@ export default function App() {
       </AnimatePresence>
 
       <Footer onNavigate={navigate} />
-      {view === 'shop' && cartCount > 0 && <div aria-hidden="true" className="h-24 bg-forest-950 lg:hidden" />}
+      {view === 'shop' && cartCount > 0 && <div aria-hidden="true" className="h-24 bg-forest-950/70 lg:hidden" />}
       <Toast toast={toast} onView={view === 'home' ? () => navigate('shop') : null} raised={view === 'shop'} />
       <OrderModal order={order} onClose={closeOrder} />
+      <AmbientPlayer raised={view === 'shop' && cartCount > 0} />
     </>
   )
 }

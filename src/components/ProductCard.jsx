@@ -18,12 +18,12 @@ export default function ProductCard({ product, onAdd, horizontal = false }) {
     <motion.article
       whileHover={{ y: -6 }}
       transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-      className={`group relative flex overflow-hidden rounded-[1.75rem] border bg-forest-900/70 backdrop-blur-md transition-colors duration-500 ${
-        product.featured ? 'border-ember/45' : 'border-cream-100/10 hover:border-cream-100/25'
+      className={`group relative flex overflow-hidden rounded-[1.75rem] border bg-forest-950/45 backdrop-blur-md transition-colors duration-500 ${
+        product.featured ? 'border-ember/45' : 'border-cream-50/12 hover:border-cream-50/30'
       } ${horizontal ? 'flex-col sm:flex-row' : 'flex-col'}`}
     >
       <div
-        className={`relative shrink-0 overflow-hidden bg-[radial-gradient(circle_at_50%_45%,#2c3a2a_0%,#141b14_70%)] ${
+        className={`relative shrink-0 overflow-hidden bg-[radial-gradient(circle_at_50%_45%,rgba(44,58,42,0.7)_0%,rgba(11,15,11,0.35)_75%)] ${
           horizontal ? 'aspect-square sm:aspect-auto sm:w-64' : 'aspect-[5/4]'
         }`}
       >
