@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Minus, Pause, Play } from 'lucide-react'
+import EntryGate from './EntryGate'
 import { EASE } from './Reveal'
 
 const TRACK = { src: '/audio/sanctuary-chimes.mp3', title: 'Sanctuary Chimes', artist: 'Forest & wind chimes' }
@@ -61,6 +62,7 @@ export default function AmbientPlayer({ raised = false }) {
   const [playing, setPlaying] = useState(false)
   const [progress, setProgress] = useState(0)
   const [expanded, setExpanded] = useState(() => window.matchMedia('(min-width: 768px)').matches)
+  const [gateOpen, setGateOpen] = useState(true)
 
   const play = () => {
     const audio = audioRef.current
@@ -88,22 +90,27 @@ export default function AmbientPlayer({ raised = false }) {
     cancelFade.current = fadeVolume(audio, 0, 700, () => audio.pause())
   }
 
-  // Browsers block audible autoplay until the visitor's first gesture, so try right away
-  // and fall back to starting on the first click / tap / key press anywhere on the page.
+  // Browsers refuse audible autoplay until the visitor's first gesture: try it silently, and if
+  // it is refused, the entry gate's "Enter" click provides that gesture and starts the music.
   useEffect(() => {
-    if (sessionStorage.getItem(STORAGE_KEY) === 'paused') return
-    const events = ['pointerup', 'touchend', 'mousedown', 'keydown']
-    const detach = () => events.forEach((type) => window.removeEventListener(type, onGesture, true))
-    function onGesture(e) {
-      if (e.target?.closest?.('[data-player]')) return detach()
-      detach()
-      if (audioRef.current?.paused && sessionStorage.getItem(STORAGE_KEY) !== 'paused') play()
+    if (sessionStorage.getItem(STORAGE_KEY) === 'paused') {
+      setGateOpen(false)
+      return
     }
     play().then((started) => {
-      if (!started) events.forEach((type) => window.addEventListener(type, onGesture, true))
+      if (started) setTimeout(() => setGateOpen(false), 900)
     })
-    return detach
   }, [])
+
+  const enter = () => {
+    setGateOpen(false)
+    if (audioRef.current?.paused) play()
+  }
+
+  const enterMuted = () => {
+    setGateOpen(false)
+    sessionStorage.setItem(STORAGE_KEY, 'paused')
+  }
 
   useEffect(() => () => cancelFade.current?.(), [])
 
@@ -115,6 +122,7 @@ export default function AmbientPlayer({ raised = false }) {
   return (
     <>
       <audio ref={audioRef} src={TRACK.src} preload="auto" loop onTimeUpdate={onTimeUpdate} />
+      <EntryGate open={gateOpen} onEnter={enter} onEnterMuted={enterMuted} />
 
       <motion.div
         data-player
