@@ -2,7 +2,6 @@
 
 @theme {
   --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-brand: "Josefin Sans", sans-serif;
   --font-sans: "Montserrat", system-ui, sans-serif;
 
   --color-forest-950: #0b0f0b;
@@ -71,25 +70,21 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* EMBƎR wordmark: reversed E sits flush between B and R */
+/* EMBƎR wordmark: the mirrored E flips its trailing letter-spacing too, so it gets a margin instead */
 .wordmark {
-  font-family: var(--font-brand);
-  font-weight: 400;
+  --wm-spacing: 0.42em;
+  font-family: var(--font-sans);
+  font-weight: 200;
   display: inline-flex;
   align-items: baseline;
   line-height: 1;
+  letter-spacing: var(--wm-spacing);
   text-transform: uppercase;
   user-select: none;
 }
-.wordmark .wm-em { letter-spacing: 0.14em; }
-.wordmark .wm-b { letter-spacing: 0; margin-right: 0.13em; }
-.wordmark .wm-e { display: inline-block; transform: scaleX(-1); margin-right: 0.13em; }
-.wordmark-gradient > span {
-  background: linear-gradient(to bottom, #f3ede1 55%, #ea9466 82%, #d96b38 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
+.wordmark .wm-e { display: inline-block; transform: scaleX(-1); letter-spacing: 0; margin-right: var(--wm-spacing); }
+.wordmark .wm-r { margin-right: calc(-1 * var(--wm-spacing)); }
+.wordmark-gradient { color: var(--color-cream-50); }
 
 /* Component classes live in a layer so Tailwind utilities (hidden, w-full…) can override them */
 @layer components {
