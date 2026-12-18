@@ -6,12 +6,10 @@ const ITEMS = [
   'Additive free',
   'Organic botanicals',
   'FSC™ biodegradable filters',
-  'Cash on delivery',
-  'Delivered across Tunisia',
 ]
 
 export default function Marquee() {
-  const row = [...ITEMS, ...ITEMS]
+  const row = [...ITEMS, ...ITEMS, ...ITEMS, ...ITEMS]
   return (
     <div className="relative overflow-hidden border-y border-cream-50/15 bg-forest-950/30 py-5 text-cream-100 backdrop-blur-sm">
       <div className="flex w-max animate-marquee items-center hover:[animation-play-state:paused]">

@@ -14,6 +14,7 @@ import OrderModal from './components/OrderModal'
 import Toast from './components/Toast'
 import AmbientPlayer from './components/AmbientPlayer'
 import Backdrop from './components/Backdrop'
+import EmberCursor from './components/EmberCursor'
 import { EASE } from './components/Reveal'
 import { PRODUCTS } from './data'
 
@@ -119,6 +120,7 @@ export default function App() {
       <Toast toast={toast} onView={view === 'home' ? () => navigate('shop') : null} raised={view === 'shop'} />
       <OrderModal order={order} onClose={closeOrder} />
       <AmbientPlayer raised={view === 'shop' && cartCount > 0} />
+      <EmberCursor />
     </>
   )
 }

@@ -13,7 +13,7 @@ export default function Mission() {
         eyebrow="Our Mission"
         title={
           <>
-            Pure Herbs. <span className="block font-semibold">Zero Compromise.</span>
+            Rooted in <span className="block font-semibold">Nature.</span>
           </>
         }
         text="Our mission is to liberate the smoking ritual from chemical dependency—offering a clean, earth-grown alternative crafted with transparency and respect for nature."

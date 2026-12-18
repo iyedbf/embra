@@ -14,7 +14,7 @@ function fadeVolume(audio, to, duration, done) {
   let frame
   const step = (now) => {
     const t = Math.min((now - start) / duration, 1)
-    audio.volume = from + (to - from) * t
+    audio.volume = Math.min(1, Math.max(0, from + (to - from) * t))
     if (t < 1) frame = requestAnimationFrame(step)
     else done?.()
   }

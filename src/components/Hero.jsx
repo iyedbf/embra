@@ -1,7 +1,31 @@
+import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import Line from './Line'
 import { EASE } from './Reveal'
-import { DELIVERY_FEE } from '../data'
+
+function useGhostFlicker() {
+  const ref = useRef(null)
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let timer
+    const schedule = () => {
+      timer = setTimeout(() => {
+        const el = ref.current
+        if (el) {
+          el.classList.remove('ghost-flicker')
+          void el.offsetWidth
+          el.classList.add('ghost-flicker')
+        }
+        schedule()
+      }, 10000 + Math.random() * 10000)
+    }
+    schedule()
+    return () => clearTimeout(timer)
+  }, [])
+
+  return ref
+}
 
 const LINKS = [
   { label: 'Shop Herbal Packs', view: 'shop', primary: true },
@@ -12,6 +36,8 @@ const LINKS = [
 ]
 
 export default function Hero({ onNavigate }) {
+  const headlineRef = useGhostFlicker()
+
   return (
     <section
       id="top"
@@ -29,7 +55,7 @@ export default function Hero({ onNavigate }) {
           Pure Botanical Herbal Cigarettes
         </motion.p>
 
-        <h1 className="mt-6 font-serif leading-[0.92]">
+        <h1 ref={headlineRef} onAnimationEnd={(e) => e.animationName === 'ghost-flicker' && e.currentTarget.classList.remove('ghost-flicker')} className="mt-6 font-serif leading-[0.92]">
           <span className="block overflow-hidden pb-1">
             <motion.span
               initial={{ y: '105%' }}
@@ -83,9 +109,8 @@ export default function Hero({ onNavigate }) {
           transition={{ duration: 1.2, ease: EASE }}
           className="max-w-md py-8 text-[15px] font-light leading-[1.95] text-cream-100 sm:text-base"
         >
-          EMBƎR is a herbal ritual born from the earth. Ten handcrafted cigarettes per pack, rolled from sun-dried organic
-          botanicals in natural-fibre paper — zero tobacco, zero nicotine, nothing added. Delivered anywhere in Tunisia for a
-          flat {DELIVERY_FEE} TND, paid at your door.
+          EMBƎR is a herbal ritual. Cigarettes rolled by hand from sun-dried organic botanicals and wrapped in natural-fibre
+          paper. No tobacco. No nicotine. Nothing added.
         </motion.p>
 
         <Line className="h-[12vh]" />

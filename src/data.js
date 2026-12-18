@@ -60,21 +60,18 @@ export const PILLARS = [
 export const BOTANICALS = [
   {
     latin: 'Verbascum thapsus',
-    common: 'Velvet mullein',
     role: 'Silky draw',
-    text: 'Velvet mullein leaves give a remarkably smooth, light smoke.',
+    text: 'Its velvety leaves give a remarkably smooth, light smoke.',
   },
   {
     latin: 'Rubus idaeus',
-    common: 'Raspberry leaf',
     role: 'Smooth body',
-    text: 'Raspberry leaf brings a natural, rounded body to every draw.',
+    text: 'Its leaves bring a natural, rounded body to every draw.',
   },
   {
     latin: 'Matricaria chamomilla',
-    common: 'Chamomile blossom',
     role: 'Calming finish',
-    text: 'Calming chamomile blossoms leave a gentle, aromatic finish.',
+    text: 'Its calming blossoms leave a gentle, aromatic finish.',
   },
 ]
 
@@ -103,6 +100,11 @@ export const FAQS = [
     question: 'Who are herbal cigarettes made for?',
     answer:
       'They are designed for those transitioning away from traditional cigarettes, seeking a grounding evening wind-down ritual, or for cinema and stage productions requiring a tobacco-free alternative.',
+  },
+  {
+    question: 'Are herbal cigarettes a healthy alternative to smoking?',
+    answer:
+      'No. Smoking anything is still harmful. Burning plant material produces smoke, and inhaling smoke affects your lungs and heart, with or without tobacco. EMBƎR doesn’t claim to be healthy. It was made to help you recenter, redefine the ritual and take back control of the habit, not to make smoking safe.',
   },
 ]
 
